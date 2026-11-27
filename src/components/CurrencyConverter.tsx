@@ -41,8 +41,15 @@ const CurrencySelector = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedFlagCountry, setSelectedFlagCountry] = useState<string | null>(null);
 
   const selectedData = countryData.find((c) => c.currencyCode === value);
+
+  useEffect(() => {
+    if (selectedData?.countryCode) {
+      setSelectedFlagCountry(selectedData.countryCode);
+    }
+  }, [selectedData]);
 
   const filteredCountries =
     searchQuery === ""
@@ -60,11 +67,6 @@ const CurrencySelector = ({
     a.countryName.localeCompare(b.countryName)
   );
 
-  /**
-   * Flag rendering logic
-   * - Dropdown: always show real country flag
-   * - Selected: use regional flag for shared currencies (EUR → 🇪🇺, USD → 🇺🇸)
-   */
   const renderFlag = (
     countryCode: string | null,
     currency: string,
@@ -73,8 +75,8 @@ const CurrencySelector = ({
     if (!countryCode) return <span className="text-lg">💱</span>;
 
     const sharedCurrencyMap: Record<string, string> = {
-      USD: "US", // All USD countries → US flag
-      EUR: "EU", // All Eurozone countries → EU flag
+      USD: "US",
+      EUR: "EU",
       GBP: "GB",
       AUD: "AU",
       CAD: "CA",
@@ -87,13 +89,25 @@ const CurrencySelector = ({
       ZAR: "ZA",
     };
 
-    // When selected → show shared flag (if applicable)
-    if (isSelected) {
-      const normalized = sharedCurrencyMap[currency] || countryCode;
-      return <Flag country={normalized} size={24} />;
+    // Fix for EGP — Egypt 🇪🇬 and Palestine 🇵🇸 must show their own flags
+    if (currency === "EGP") {
+      if (countryCode === "EG") return <Flag country="EG" size={24} />;
+      if (countryCode === "PS") return <Flag country="PS" size={24} />;
     }
 
-    // Dropdown → show the actual country flag
+    // Selected state
+    if (isSelected) {
+      // For shared currencies (USD, EUR, etc.)
+      const normalized = sharedCurrencyMap[currency];
+      if (normalized) return <Flag country={normalized} size={24} />;
+
+      // Otherwise, show the country that was clicked (stored in selectedFlagCountry)
+      return (
+        <Flag country={selectedFlagCountry || countryCode || "US"} size={24} />
+      );
+    }
+
+    // Dropdown state
     return <Flag country={countryCode} size={24} />;
   };
 
@@ -111,7 +125,7 @@ const CurrencySelector = ({
           >
             <div className="flex items-center space-x-2">
               {renderFlag(
-                selectedData?.countryCode || null,
+                selectedFlagCountry || selectedData?.countryCode || null,
                 selectedData?.currencyCode || "",
                 true
               )}
@@ -143,6 +157,7 @@ const CurrencySelector = ({
                     value={`${country.countryName} ${country.currencyCode} ${country.currencyName}`}
                     onSelect={() => {
                       onSelect(country.currencyCode);
+                      setSelectedFlagCountry(country.countryCode || null);
                       setOpen(false);
                       setSearchQuery("");
                     }}
@@ -257,10 +272,7 @@ export const CurrencyConverter = () => {
   return (
     <section className="py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <LocationIndicator
-          locationData={locationData}
-          isLoading={dataLoading}
-        />
+        <LocationIndicator locationData={locationData} isLoading={dataLoading} />
 
         <RegionalCurrencies
           regionalCurrencies={regionalCurrencies}
