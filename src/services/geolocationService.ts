@@ -1,3 +1,5 @@
+import { fetchLocation } from "@/lib/api";
+
 interface GeolocationResponse {
   ip: string;
   country_code2: string;
@@ -10,28 +12,34 @@ interface GeolocationResponse {
 }
 
 class GeolocationService {
-  private baseUrl =
-    import.meta.env.VITE_BACKEND_URL ||
-    "https://currencyxchange-backend.azurewebsites.net";
-
-  // Existing: get user's IP, then call backend
+  // Backend lookup first. If it returns no country (provider down, private IP),
+  // derive timezone and country from the browser. Never throws.
   async getUserLocation(): Promise<GeolocationResponse | null> {
     try {
-      const ipResponse = await fetch("https://api.ipify.org?format=json");
-      const { ip } = await ipResponse.json();
-
-      const response = await fetch(`${this.baseUrl}/api/location/${ip}`);
-      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
-
-      const data = await response.json();
-      console.log("Backend geolocation data:", data);
-      return data;
+      const data = await fetchLocation();
+      if (data?.country_code2) return data;
     } catch (error) {
       console.error("Failed to fetch location from backend:", error);
+    }
+    return this.getBrowserLocation();
+  }
+
+  private getBrowserLocation(): GeolocationResponse | null {
+    try {
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const region = new Intl.Locale(navigator.language).maximize().region;
+      if (!region) return null;
+      return {
+        ip: "",
+        country_code2: region,
+        country_name: "",
+        currency: "",
+        time_zone: timezone ? { name: timezone } : undefined,
+      };
+    } catch {
       return null;
     }
   }
-
   getRegionalCurrencies(continentCode: string): string[] {
     const regions: Record<string, string[]> = {
       AF: ["ZAR", "NGN", "EGP", "MAD"], // Africa

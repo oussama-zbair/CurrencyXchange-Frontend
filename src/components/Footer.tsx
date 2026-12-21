@@ -11,8 +11,8 @@ export const Footer = () => {
   const backendStack = [
     { name: "Spring Boot (WebFlux)", href: "https://docs.spring.io/spring-framework/reference/web/webflux.html" },
     { name: "Java 17", href: "https://www.oracle.com/java/technologies/downloads/#java17" },
-    { name: "ExchangeRate API", href: "https://exchangerate.host" },
-    { name: "MaxMind GeoLite2", href: "https://dev.maxmind.com/geoip/geolite2-free-geolocation-data" },
+    { name: "Open ExchangeRate API", href: "https://www.exchangerate-api.com" },
+    { name: "ipwho.is", href: "https://ipwho.is" },
     { name: "Maven", href: "https://maven.apache.org" },
   ];
 

@@ -216,6 +216,16 @@ export const CurrencyConverter = () => {
   useEffect(() => {
     const fetchGeoData = async () => {
       const geo = await geolocationService.getUserLocation();
+      if (geo && !geo.currency && geo.country_code2) {
+        // Browser-derived location has no currency: map the country through the country list.
+        try {
+          const list: CountryData[] = await fetchCountries();
+          geo.currency =
+            list.find((c) => c.countryCode === geo.country_code2)?.currencyCode || "";
+        } catch {
+          // keep the default currency
+        }
+      }
       setLocationData(geo);
       if (geo?.currency) setFromCurrency(geo.currency);
       if (geo?.time_zone?.name && geolocationService.getCurrentTimeInUserTimezone) {
