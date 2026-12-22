@@ -3,13 +3,13 @@ import { Button } from "@/components/ui/button";
 
 export const ContactSection = () => {
   return (
-    <section id="contact" className="py-24 bg-background">
+    <section id="contact" className="py-24 max-md:py-10 bg-background scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-foreground mb-6">
+          <h2 className="text-4xl max-md:text-3xl font-bold text-foreground mb-6">
             Get In Touch
           </h2>
-          <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
+          <p className="text-xl max-md:text-base text-muted-foreground mb-12 max-md:mb-6 leading-relaxed">
             Interested in this project or want to discuss web development? 
             Feel free to reach out through any of these channels.
           </p>
@@ -21,7 +21,7 @@ export const ContactSection = () => {
               rel="noopener noreferrer"
               className="group"
             >
-              <div className="bg-card border border-border rounded-2xl p-8 hover:shadow-elegant transition-smooth hover:-translate-y-1">
+              <div className="bg-card border border-border rounded-2xl p-8 max-md:p-6 hover:shadow-elegant transition-smooth hover:-translate-y-1">
                 <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <Github className="h-8 w-8 text-primary-foreground" />
                 </div>
@@ -40,7 +40,7 @@ export const ContactSection = () => {
               href="mailto:oussama.zbair9@gmail.com"
               className="group"
             >
-              <div className="bg-card border border-border rounded-2xl p-8 hover:shadow-elegant transition-smooth hover:-translate-y-1">
+              <div className="bg-card border border-border rounded-2xl p-8 max-md:p-6 hover:shadow-elegant transition-smooth hover:-translate-y-1">
                 <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <Mail className="h-8 w-8 text-primary-foreground" />
                 </div>
@@ -60,7 +60,7 @@ export const ContactSection = () => {
             <Button 
               variant="outline" 
               size="lg"
-              className="group"
+              className="group max-md:w-full max-md:h-12"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               Back to Top

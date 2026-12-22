@@ -54,7 +54,7 @@ export const MarketAssetCard = ({
             aria-label={`${asset.name} currency`}
           >
             {currencies.map((c) => (
-              <ToggleGroupItem key={c} value={c} aria-label={c}>
+              <ToggleGroupItem key={c} value={c} aria-label={c} className="max-md:min-h-11 max-md:min-w-11">
                 {c}
               </ToggleGroupItem>
             ))}
@@ -68,7 +68,7 @@ export const MarketAssetCard = ({
               aria-label={`${asset.name} unit`}
             >
               {asset.units.map((u) => (
-                <ToggleGroupItem key={u} value={u} aria-label={unitLabel(u)}>
+                <ToggleGroupItem key={u} value={u} aria-label={unitLabel(u)} className="max-md:min-h-11 max-md:min-w-11">
                   {u}
                 </ToggleGroupItem>
               ))}
@@ -87,7 +87,7 @@ export const MarketAssetCard = ({
         </div>
 
         <div>
-          <p className="text-3xl font-bold text-foreground">
+          <p className="text-3xl max-md:text-2xl font-bold text-foreground break-words">
             {formatPrice(quote?.price, currency)}
           </p>
           <p className="text-sm text-muted-foreground">{unitLabel(unit)}</p>

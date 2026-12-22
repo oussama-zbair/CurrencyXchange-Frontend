@@ -121,7 +121,7 @@ const CurrencySelector = ({
             role="combobox"
             aria-expanded={open}
             disabled={disabled}
-            className="h-12 w-full justify-between text-lg"
+            className="h-12 max-md:h-14 w-full justify-between text-lg"
           >
             <div className="flex items-center space-x-2">
               {renderFlag(
@@ -140,7 +140,7 @@ const CurrencySelector = ({
           </Button>
         </PopoverTrigger>
 
-        <PopoverContent className="w-[400px] p-0" align="start">
+        <PopoverContent className="w-[400px] max-w-[calc(100vw-2rem)] p-0" align="start">
           <Command>
             <CommandInput
               placeholder="Search currency..."
@@ -280,7 +280,7 @@ export const CurrencyConverter = () => {
     : [];
 
   return (
-    <section id="converter" className="py-20 scroll-mt-16">
+    <section id="converter" className="py-20 max-md:py-8 scroll-mt-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <LocationIndicator locationData={locationData} isLoading={dataLoading} />
 
@@ -303,7 +303,7 @@ export const CurrencyConverter = () => {
               type="number"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="h-12 text-lg font-semibold text-center"
+              className="h-12 max-md:h-14 text-lg font-semibold text-center"
               placeholder="Enter amount"
               min="0"
               step="0.01"
@@ -323,7 +323,7 @@ export const CurrencyConverter = () => {
                   variant="outline"
                   size="icon"
                   onClick={handleSwapCurrencies}
-                  className="h-12 w-12"
+                  className="h-12 w-12 max-md:h-14 max-md:w-14"
                 >
                   <ArrowUpDown className="h-5 w-5" />
                 </Button>
@@ -341,7 +341,7 @@ export const CurrencyConverter = () => {
             <Button
               onClick={handleConvert}
               disabled={!amount || parseFloat(amount) <= 0 || isLoading || dataLoading}
-              className="w-full h-12 text-lg font-semibold"
+              className="w-full h-12 max-md:h-14 text-lg font-semibold"
             >
               {isLoading ? (
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -351,9 +351,9 @@ export const CurrencyConverter = () => {
             </Button>
 
             {convertedAmount !== null && exchangeRate !== null && !isLoading && (
-              <div className="mt-6 p-6 bg-primary/5 rounded-xl border border-primary/10">
+              <div className="mt-6 p-6 max-md:p-4 bg-primary/5 rounded-xl border border-primary/10">
                 <div className="text-center space-y-4">
-                  <div className="text-3xl font-bold text-primary">
+                  <div className="text-3xl max-md:text-2xl font-bold text-primary break-all">
                     {formatCurrency(convertedAmount, toCurrency)}
                   </div>
                   <div className="text-sm text-muted-foreground">

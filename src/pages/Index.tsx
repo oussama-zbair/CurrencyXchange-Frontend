@@ -5,8 +5,12 @@ import { MarketsSection } from "@/components/MarketsSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { MobileShell } from "@/components/mobile/MobileShell";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const Index = () => {
+  const isMobile = useIsMobile();
+  if (isMobile) return <MobileShell />;
   return (
     <div className="min-h-screen bg-background">
       <Navigation />

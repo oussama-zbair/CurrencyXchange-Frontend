@@ -7,7 +7,7 @@ export const HeroSection = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <section id="home" className="min-h-screen max-md:min-h-[calc(100dvh-7.5rem)] max-md:py-10 flex items-center justify-center relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 gradient-primary rounded-full opacity-10 animate-float"></div>
@@ -18,13 +18,13 @@ export const HeroSection = () => {
       <div className="container mx-auto px-4 text-center relative z-10">
         <div className="max-w-4xl mx-auto animate-slide-up">
           {/* Hero Badge */}
-          <div className="inline-flex items-center space-x-2 bg-primary-light/20 text-primary border border-primary/20 px-4 py-2 rounded-full mb-8 transition-bounce hover:shadow-glow">
+          <div className="inline-flex items-center space-x-2 bg-primary-light/20 text-primary border border-primary/20 px-4 py-2 rounded-full mb-8 max-md:mb-6 transition-bounce hover:shadow-glow">
             <TrendingUp className="h-4 w-4" />
             <span className="text-sm font-medium">Real-time Exchange Rates</span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="text-5xl max-md:text-4xl md:text-7xl font-bold mb-6 leading-tight">
             <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-pulse-glow">
               Currency
             </span>
@@ -37,12 +37,12 @@ export const HeroSection = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl max-md:text-base md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
             A personal project showcasing modern React development with real-time currency conversion. Built for learning and portfolio demonstration.
           </p>
 
           {/* Feature Pills */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-4 max-md:gap-2 mb-12 max-md:mb-8">
             {["Real-time Rates", "247+ Currencies", "Mobile Optimized"].map((feature, index) => (
               <div
                 key={feature}
@@ -60,7 +60,7 @@ export const HeroSection = () => {
             <Button
               size="lg"
               onClick={scrollToConverter}
-              className="gradient-hero text-white font-semibold px-8 py-6 text-lg transition-bounce hover:shadow-glow animate-pulse-glow"
+              className="gradient-hero text-white font-semibold px-8 py-6 text-lg max-md:w-full max-md:min-h-14 transition-bounce hover:shadow-glow animate-pulse-glow"
             >
               Start Converting
               <ArrowDown className="ml-2 h-5 w-5" />
@@ -73,7 +73,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <div className="absolute bottom-8 left-1/2 max-md:hidden transform -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 border-2 border-muted-foreground rounded-full flex justify-center">
           <div className="w-1 h-3 bg-muted-foreground rounded-full mt-2 animate-pulse"></div>
         </div>

@@ -18,7 +18,7 @@ export const Footer = () => {
 
   return (
     <footer className="bg-card border-t border-border">
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 py-12 max-md:py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
@@ -34,7 +34,7 @@ export const Footer = () => {
             <div className="flex items-center space-x-4">
               <a
                 href="#github"
-                className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-smooth"
+                className="flex items-center space-x-2 max-md:min-h-11 text-muted-foreground hover:text-primary transition-smooth"
               >
                 <Github className="h-5 w-5" />
                 <span className="text-sm">View on GitHub</span>
@@ -55,7 +55,7 @@ export const Footer = () => {
                     href={tech.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-smooth text-sm relative group flex items-center space-x-2"
+                    className="text-muted-foreground hover:text-primary transition-smooth text-sm relative group flex items-center space-x-2 max-md:min-h-11"
                   >
                     <span>{tech.name}</span>
                     <ExternalLink className="h-3 w-3" />
@@ -79,7 +79,7 @@ export const Footer = () => {
                     href={tech.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-smooth text-sm relative group flex items-center space-x-2"
+                    className="text-muted-foreground hover:text-primary transition-smooth text-sm relative group flex items-center space-x-2 max-md:min-h-11"
                   >
                     <span>{tech.name}</span>
                     <ExternalLink className="h-3 w-3" />
@@ -93,7 +93,7 @@ export const Footer = () => {
 
         {/* Bottom Section */}
         <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+          <div className="flex flex-wrap justify-center items-center gap-x-2 text-sm text-muted-foreground max-md:text-center">
             <span>© 2024 CurrencyXchange. A full-stack project built with</span>
             <Heart className="h-4 w-4 text-red-500 fill-current" />
           </div>

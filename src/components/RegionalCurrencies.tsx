@@ -56,7 +56,7 @@ export const RegionalCurrencies = ({
                 variant="outline"
                 size="sm"
                 onClick={() => onCurrencySelect(currency)}
-                className="justify-start space-x-2 h-auto p-3 hover:bg-primary/10 hover:border-primary/30 transition-all duration-200"
+                className="justify-start space-x-2 h-auto max-md:min-h-11 p-3 hover:bg-primary/10 hover:border-primary/30 transition-all duration-200"
               >
                 {countryFlag ? (
                   <FlagIcon country={countryFlag} size={16} />

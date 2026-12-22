@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,7 +17,44 @@ interface ChartSelection {
   unit: MarketUnit;
 }
 
+const AssetDots = ({ count, api }: { count: number; api: CarouselApi | undefined }) => {
+  const [selected, setSelected] = useState(0);
+  useEffect(() => {
+    if (!api) return;
+    const onSelect = () => setSelected(api.selectedScrollSnap());
+    onSelect();
+    api.on("select", onSelect);
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
+  return (
+    <div className="mt-4 flex justify-center" role="tablist" aria-label="Asset cards">
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          role="tab"
+          aria-selected={i === selected}
+          aria-label={`Show card ${i + 1}`}
+          onClick={() => api?.scrollTo(i)}
+          className="flex h-11 w-8 items-center justify-center"
+        >
+          <span
+            className={cn(
+              "h-2 rounded-full transition-all",
+              i === selected ? "w-6 bg-primary" : "w-2 bg-muted-foreground/40",
+            )}
+          />
+        </button>
+      ))}
+    </div>
+  );
+};
+
 export const MarketsSection = () => {
+  const isMobile = useIsMobile();
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const userCurrency = useUserCurrency();
   const assets = useMarketAssets(userCurrency.data, userCurrency.isFetched);
   const pairs = useMarketPairs();
@@ -60,6 +100,27 @@ export const MarketsSection = () => {
         </Card>
       );
     }
+    if (isMobile) {
+      return (
+        <div>
+          <Carousel setApi={setCarouselApi} opts={{ align: "start" }} className="touch-pan-y">
+            <CarouselContent>
+              {assets.data.assets.map((asset) => (
+                <CarouselItem key={asset.id}>
+                  <MarketAssetCard
+                    asset={asset}
+                    currencies={assets.data.currencies}
+                    defaultCurrency={userCurrency.data ?? "USD"}
+                    onOpenChart={openChart}
+                  />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+          <AssetDots count={assets.data.assets.length} api={carouselApi} />
+        </div>
+      );
+    }
     return (
       <div className="grid md:grid-cols-3 gap-6">
         {assets.data.assets.map((asset) => (
@@ -93,11 +154,11 @@ export const MarketsSection = () => {
   };
 
   return (
-    <section id="markets" className="py-20 bg-muted/30 scroll-mt-16">
+    <section id="markets" className="py-20 max-md:py-8 bg-muted/30 scroll-mt-16">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="text-4xl font-bold text-foreground mb-4">Markets</h2>
-          <p className="text-xl text-muted-foreground">
+        <div className="max-w-4xl mx-auto text-center mb-12 max-md:mb-6">
+          <h2 className="text-4xl max-md:text-3xl font-bold text-foreground mb-4">Markets</h2>
+          <p className="text-xl max-md:text-base text-muted-foreground">
             Gold, silver, Bitcoin and major currencies. Daily prices from free public data.
           </p>
           {asOf && <p className="text-sm text-muted-foreground mt-2">As of {asOf}</p>}

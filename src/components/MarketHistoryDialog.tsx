@@ -76,7 +76,7 @@ export const MarketHistoryDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent className="max-w-3xl max-md:w-[calc(100vw-1.5rem)] max-md:max-h-[90dvh] max-md:overflow-y-auto max-md:p-4">
         <DialogHeader>
           <DialogTitle>{asset?.name ?? "Price history"}</DialogTitle>
           <DialogDescription>
@@ -94,7 +94,7 @@ export const MarketHistoryDialog = ({
               aria-label="Currency"
             >
               {currencies.map((c) => (
-                <ToggleGroupItem key={c} value={c} aria-label={c}>
+                <ToggleGroupItem key={c} value={c} aria-label={c} className="max-md:min-h-11 max-md:min-w-11">
                   {c}
                 </ToggleGroupItem>
               ))}
@@ -108,7 +108,7 @@ export const MarketHistoryDialog = ({
                 aria-label="Unit"
               >
                 {asset.units.map((u) => (
-                  <ToggleGroupItem key={u} value={u} aria-label={unitLabel(u)}>
+                  <ToggleGroupItem key={u} value={u} aria-label={unitLabel(u)} className="max-md:min-h-11 max-md:min-w-11">
                     {u}
                   </ToggleGroupItem>
                 ))}
