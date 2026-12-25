@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowUpDown, Loader2, TrendingUp, Search } from "lucide-react";
+import { ArrowRightLeft, ArrowUpDown, Loader2, TrendingUp, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -341,12 +341,18 @@ export const CurrencyConverter = () => {
             <Button
               onClick={handleConvert}
               disabled={!amount || parseFloat(amount) <= 0 || isLoading || dataLoading}
-              className="w-full h-12 max-md:h-14 text-lg font-semibold"
+              className="gradient-hero text-white w-full h-12 max-md:h-14 text-lg font-semibold rounded-xl border-0 transition-bounce hover:shadow-glow hover:opacity-95 active:scale-[0.98] disabled:opacity-60 disabled:shadow-none"
             >
               {isLoading ? (
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Converting...
+                </>
               ) : (
-                "Convert Currency"
+                <>
+                  <ArrowRightLeft className="mr-2 h-5 w-5" />
+                  Convert Currency
+                </>
               )}
             </Button>
 
